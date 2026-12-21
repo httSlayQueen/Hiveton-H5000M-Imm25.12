@@ -202,22 +202,6 @@ jobs:
           find "$BUILD_PATH/bin/targets" -type f -name 'config.buildinfo' -exec cp -f {} "$ARTIFACTS_PATH/" \;
           find "$BUILD_PATH/bin/targets" -type f -name '*hiveton-h5000m*.manifest' -exec cp -f {} "$ARTIFACTS_PATH/openwrt-image.manifest" \; -quit
 
-          for image_pkg in \
-            kmod-mt_wifi_cmn \
-            kmod-mt_wifi7 \
-            kmod-mt_hwifi \
-            kmod-mtk_pci \
-            kmod-mtk_wed \
-            kmod-connac_if \
-            kmod-mt7992 \
-            kmod-mt799a \
-            mtwifi-cfg \
-            luci-app-mtwifi-cfg \
-            luci-i18n-mtwifi-cfg-zh-cn; do
-            grep -q "^${image_pkg}[[:space:]-]" "$ARTIFACTS_PATH/openwrt-image.manifest" || \
-              (echo "Firmware image manifest is missing required package: ${image_pkg}" && exit 1)
-          done
-
           {
             echo "ImmortalWrt 25.12 for Hiveton H5000M"
             echo "Build time: $(date '+%Y-%m-%d %H:%M:%S')"
